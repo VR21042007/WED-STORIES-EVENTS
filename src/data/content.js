@@ -68,6 +68,7 @@ export const FAQS = [
 export const NAV_LINKS = [
   { label: 'Stories', href: '#stories' },
   { label: 'Services', href: '#services' },
+  { label: 'How it works', href: '#process' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Enquire', href: '#enquiry' },
 ];
@@ -80,6 +81,7 @@ export const HERO_IMAGE = {
 export const SERVICES = [
   {
     id: 'wedding-planning',
+    tags: ['Concept', 'Timeline', 'On-ground team'],
     eventType: 'Wedding Planning',
     number: '01',
     title: 'Wedding Planning',
@@ -90,6 +92,7 @@ export const SERVICES = [
   },
   {
     id: 'wedding-decorations',
+    tags: ['Stage backdrop', 'Florals', 'Lighting'],
     eventType: 'Wedding Decorations',
     number: '02',
     title: 'Wedding Decorations',
@@ -100,6 +103,7 @@ export const SERVICES = [
   },
   {
     id: 'destination-weddings',
+    tags: ['Outdoor stages', 'Venue styling', 'Travel-ready team'],
     eventType: 'Destination Wedding',
     number: '03',
     title: 'Destination Weddings',
@@ -110,6 +114,7 @@ export const SERVICES = [
   },
   {
     id: 'engagement-ceremonies',
+    tags: ['Monogram backdrop', 'Soft palettes', 'Seating'],
     eventType: 'Engagement Ceremony',
     number: '04',
     title: 'Engagement Ceremonies',
@@ -120,6 +125,7 @@ export const SERVICES = [
   },
   {
     id: 'reception-events',
+    tags: ['Evening lighting', 'Ceiling decor', 'Stage'],
     eventType: 'Reception Event',
     number: '05',
     title: 'Reception Events',
@@ -130,6 +136,7 @@ export const SERVICES = [
   },
   {
     id: 'birthday-celebrations',
+    tags: ['Themes', 'Balloon arches', 'Neon signs'],
     eventType: 'Birthday & Special Celebration',
     number: '06',
     title: 'Birthday & Special Celebrations',
@@ -221,33 +228,6 @@ export const STORIES = [
   },
 ];
 
-export const PILLARS = [
-  {
-    number: '01',
-    title: 'Bespoke Creativity',
-    description:
-      'Every celebration begins with a blank canvas. We design original stage concepts, floral compositions, and lighting moods rather than repeating templates.',
-  },
-  {
-    number: '02',
-    title: 'Attention to Detail',
-    description:
-      'From the placement of a single candle to the drape of overhead fabric, we obsess over the subtle finishes that guests feel the moment they walk in.',
-  },
-  {
-    number: '03',
-    title: 'Deep Personalization',
-    description:
-      'Your monograms, your color story, your family traditions—woven thoughtfully into every corner of the venue so the event feels unmistakably yours.',
-  },
-  {
-    number: '04',
-    title: 'Seamless Planning',
-    description:
-      'Behind every effortless celebration is calm, disciplined execution. We manage timelines, setups, and transitions so you can simply celebrate.',
-  },
-];
-
 export const EVENT_TYPES = [
   'Wedding Planning',
   'Wedding Decorations',
@@ -256,3 +236,30 @@ export const EVENT_TYPES = [
   'Reception Event',
   'Birthday & Special Celebration',
 ];
+
+// General flow of a decor booking. Wording stays non-committal; details are confirmed on call.
+export const PROCESS_STEPS = [
+  {
+    title: 'Send your idea',
+    text: 'WhatsApp your date, venue and a photo of a stage you love.',
+  },
+  {
+    title: 'Design & quote',
+    text: 'The team suggests a stage concept for your venue and shares a price.',
+  },
+  {
+    title: 'Setup day',
+    text: 'The crew builds the stage, florals and lighting at your venue.',
+    image: '/images/story-12-bts-setup.jpg',
+    alt: 'Wed Stories Events crew installing stage decor with candle tubes and floral borders',
+  },
+  {
+    title: 'Lights on',
+    text: 'You walk in, and your stage is ready for the photos.',
+  },
+];
+
+export const CLOSING_IMAGE = {
+  src: '/images/story-15-floral-canopy.jpg',
+  alt: 'White floral canopy over a cream stage with a mirrored aisle lined with greenery',
+};

@@ -8,7 +8,6 @@ import {
   getWhatsAppUrl,
   validateEnquiryForm,
   WHATSAPP_MENU_OPTIONS,
-  WHATSAPP_MENU_WELCOME,
   WHATSAPP_NUMBER,
 } from '../config/whatsapp';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -28,12 +27,26 @@ const INITIAL_FORM = {
   message: '',
 };
 
+// Inline "fill in the blank" field that sits inside the invitation sentence.
+const blank =
+  'mx-1 inline-block min-w-0 border-0 border-b-2 bg-transparent px-1 py-0.5 text-center font-editorial text-[1.15em] text-[#4A0F1A] placeholder:text-[#A68449]/55 focus:outline-none';
+
+function Blank({ id, error, className = '', as: Tag = 'input', ...props }) {
+  return (
+    <Tag
+      id={id}
+      aria-invalid={Boolean(error)}
+      aria-describedby={error ? `${id}-error` : undefined}
+      className={`${blank} ${error ? 'border-rose-700' : 'border-[#C5A267]/60 focus:border-[#4A0F1A]'} ${className}`}
+      {...props}
+    />
+  );
+}
+
 export default function Enquiry() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submittedUrl, setSubmittedUrl] = useState('');
-
-  const quickWhatsAppUrl = getWhatsAppUrl();
 
   useEffect(() => {
     const onPrefill = (e) => {
@@ -65,327 +78,209 @@ export default function Enquiry() {
       setSubmittedUrl('');
       return;
     }
-
-    const personalizedMessage = buildEnquiryMessage(form);
-    const whatsappUrl = getWhatsAppUrl(personalizedMessage);
-
+    const whatsappUrl = getWhatsAppUrl(buildEnquiryMessage(form));
     setErrors({});
     setSubmittedUrl(whatsappUrl);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
+  const preview = buildEnquiryMessage({
+    name: form.name || '…',
+    phone: form.phone || '…',
+    eventType: form.eventType,
+    eventDate: form.eventDate || '…',
+    message: form.message || '…',
+  });
+
+  const errorList = Object.entries(errors);
+
   return (
-    <section
-      id="enquiry"
-      className="relative scroll-mt-20 bg-[#F7ECE8]/70 py-20 sm:py-28 lg:py-32"
-    >
+    <section id="enquiry" className="relative scroll-mt-16 overflow-hidden bg-[#F3ECE1] py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
-          {/* Left Invitation & Direct WhatsApp CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+        <div className="max-w-2xl">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[#A68449]">
+            <span className="h-px w-8 bg-[#C5A267]" />
+            <span>Your enquiry</span>
+          </div>
+          <h2 className="mt-5 font-editorial text-4xl font-light leading-[1.08] text-[#1D1B1A] sm:text-6xl">
+            Fill the card. <span className="font-script text-[1.1em] text-[#A68449]">We&apos;ll reply.</span>
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* The invitation card */}
+          <motion.form
+            noValidate
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 28, rotate: -0.6 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="relative rounded-[28px] bg-[#FFFDF8] p-3 shadow-[0_30px_80px_rgba(74,15,26,0.14)] lg:col-span-7"
           >
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[#A68449]">
-              <span className="h-px w-8 bg-[#C5A267]" />
-              <span>Begin Your Story</span>
-            </div>
+            <div className="relative rounded-[22px] border border-[#C5A267]/70 p-6 outline outline-1 outline-offset-[-8px] outline-[#C5A267]/35 sm:p-10">
+              {['left-3 top-3', 'right-3 top-3 rotate-90', 'right-3 bottom-3 rotate-180', 'left-3 bottom-3 -rotate-90'].map((pos) => (
+                <svg key={pos} aria-hidden="true" viewBox="0 0 24 24" className={`absolute h-6 w-6 text-[#C5A267] ${pos}`}>
+                  <path d="M2 22V8a6 6 0 0 1 6-6h14" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                  <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                </svg>
+              ))}
 
-            <h2 className="mt-5 font-editorial text-4xl font-light leading-[1.12] text-[#1D1B1A] sm:text-5xl lg:text-6xl">
-              Let&apos;s Create Your{' '}
-              <span className="italic font-normal text-[#A68449]">
-                Perfect Celebration.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-sm leading-[1.85] text-[#5C544E] sm:text-base">
-              Share your vision, preferred date, and celebration style. Connect
-              with us directly on WhatsApp or send your details through the
-              form—we will respond personally to begin planning.
-            </p>
-
-            {/* Quick-Tap Interactive WhatsApp Menu */}
-            <div className="mt-8 border border-[#1D1B1A]/10 bg-[#FAF7F2]/90 p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-[#A68449]">
-                <WhatsAppIcon className="h-3.5 w-3.5" />
-                <span>Instant WhatsApp Enquiry</span>
-              </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#1D1B1A]/85 sm:text-[13px]">
-                {WHATSAPP_MENU_WELCOME}
+              <p className="text-center font-script text-3xl text-[#A68449] sm:text-4xl">Wed Stories</p>
+              <p className="mt-1 text-center text-[10px] uppercase tracking-[0.34em] text-[#5C544E]">
+                request for a stage
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {WHATSAPP_MENU_OPTIONS.map((option) => (
-                  <a
-                    key={option.id}
-                    href={getMenuOptionWhatsAppUrl(option)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-whatsapp-cta={`contact-menu-${option.id}`}
-                    className="group inline-flex items-center gap-1.5 border border-[#1D1B1A]/15 bg-[#FAF7F2] px-3 py-2 text-xs text-[#1D1B1A] transition-all duration-200 hover:border-[#1D1B1A] hover:bg-[#1D1B1A] hover:text-[#FAF7F2]"
-                  >
-                    <span>{option.label}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[#A68449] transition-colors group-hover:text-[#DFC99B]" />
-                  </a>
-                ))}
-              </div>
-            </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-6">
-              <a
-                href={quickWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-whatsapp-cta="contact"
-                className="group inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#1D1B1A] border-b border-[#C5A267] pb-1 transition-colors hover:text-[#A68449]"
+              <div className="mt-8 font-editorial text-xl leading-[2.3] text-[#1D1B1A] sm:text-2xl sm:leading-[2.4]">
+                <label htmlFor="enquiry-name">Namaste, I&apos;m</label>
+                <Blank
+                  id="enquiry-name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="your name"
+                  value={form.name}
+                  error={errors.name}
+                  onChange={(e) => updateField('name', e.target.value)}
+                  className="w-[11rem] sm:w-[13rem]"
+                />
+                <label htmlFor="enquiry-type">and we&apos;re planning a</label>
+                <Blank
+                  as="select"
+                  id="enquiry-type"
+                  name="eventType"
+                  value={form.eventType}
+                  error={errors.eventType}
+                  onChange={(e) => updateField('eventType', e.target.value)}
+                  className="w-full cursor-pointer sm:w-auto sm:max-w-full"
+                >
+                  {EVENT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </Blank>
+                <label htmlFor="enquiry-date">on</label>
+                <Blank
+                  id="enquiry-date"
+                  name="eventDate"
+                  type="date"
+                  value={form.eventDate}
+                  error={errors.eventDate}
+                  onChange={(e) => updateField('eventDate', e.target.value)}
+                  className="w-[12.5rem] cursor-pointer"
+                />
+                .
+                <label htmlFor="enquiry-message" className="mt-2 block">
+                  A little about it:
+                </label>
+                <Blank
+                  as="textarea"
+                  id="enquiry-message"
+                  name="message"
+                  rows={2}
+                  placeholder="venue, guest count, colours you love…"
+                  value={form.message}
+                  error={errors.message}
+                  onChange={(e) => updateField('message', e.target.value)}
+                  className="!mx-0 block w-full resize-none !text-left text-lg"
+                />
+                <label htmlFor="enquiry-phone">Reach me on</label>
+                <Blank
+                  id="enquiry-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+91 98765 43210"
+                  value={form.phone}
+                  error={errors.phone}
+                  onChange={(e) => updateField('phone', e.target.value)}
+                  className="w-[11.5rem]"
+                />
+                .
+              </div>
+
+              {errorList.length > 0 && (
+                <ul role="alert" className="mt-4 space-y-1 text-xs text-rose-800">
+                  {errorList.map(([field, msg]) => (
+                    <li key={field} id={`enquiry-${field === 'eventType' ? 'type' : field === 'eventDate' ? 'date' : field}-error`}>
+                      {msg}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <button
+                type="submit"
+                className="mt-8 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#0B2E17] shadow-[0_12px_30px_rgba(37,211,102,0.3)] transition-transform hover:-translate-y-0.5"
               >
-                <WhatsAppIcon className="h-3.5 w-3.5 text-[#A68449]" />
-                <span>Direct WhatsApp Chat</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              <div className="flex items-center gap-2.5 text-sm text-[#5C544E]">
-                <Phone className="h-4 w-4 text-[#A68449]" />
-                <a
-                  href={`tel:+${WHATSAPP_NUMBER}`}
-                  className="tracking-wide text-[#1D1B1A] hover:text-[#A68449] transition-colors"
-                >
-                  {BRAND.phoneDisplay}
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Editorial Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
-            <form
-              noValidate
-              onSubmit={handleSubmit}
-              className="border border-[#1D1B1A]/10 bg-[#FAF7F2] p-8 shadow-[0_24px_60px_rgba(29,27,26,0.05)] sm:p-12"
-            >
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="enquiry-name"
-                    className="block text-[11px] uppercase tracking-[0.24em] text-[#5C544E]"
-                  >
-                    Your Name <span className="text-[#A68449]">*</span>
-                  </label>
-                  <input
-                    id="enquiry-name"
-                    name="name"
-                    type="text"
-                    required
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'enquiry-name-error' : undefined}
-                    value={form.name}
-                    onChange={(e) => updateField('name', e.target.value)}
-                    placeholder="Full name"
-                    className={`mt-2.5 w-full border-b bg-transparent py-3 text-sm text-[#1D1B1A] placeholder:text-[#5C544E]/45 focus:outline-none ${
-                      errors.name
-                        ? 'border-rose-700/70 focus:border-rose-700'
-                        : 'border-[#1D1B1A]/20 focus:border-[#C5A267]'
-                    }`}
-                  />
-                  {errors.name && (
-                    <p
-                      id="enquiry-name-error"
-                      role="alert"
-                      className="mt-2 text-xs text-rose-800"
-                    >
-                      {errors.name}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="enquiry-phone"
-                    className="block text-[11px] uppercase tracking-[0.24em] text-[#5C544E]"
-                  >
-                    Phone Number <span className="text-[#A68449]">*</span>
-                  </label>
-                  <input
-                    id="enquiry-phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'enquiry-phone-error' : undefined}
-                    value={form.phone}
-                    onChange={(e) => updateField('phone', e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className={`mt-2.5 w-full border-b bg-transparent py-3 text-sm text-[#1D1B1A] placeholder:text-[#5C544E]/45 focus:outline-none ${
-                      errors.phone
-                        ? 'border-rose-700/70 focus:border-rose-700'
-                        : 'border-[#1D1B1A]/20 focus:border-[#C5A267]'
-                    }`}
-                  />
-                  {errors.phone && (
-                    <p
-                      id="enquiry-phone-error"
-                      role="alert"
-                      className="mt-2 text-xs text-rose-800"
-                    >
-                      {errors.phone}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="enquiry-type"
-                    className="block text-[11px] uppercase tracking-[0.24em] text-[#5C544E]"
-                  >
-                    Event Type <span className="text-[#A68449]">*</span>
-                  </label>
-                  <select
-                    id="enquiry-type"
-                    name="eventType"
-                    required
-                    aria-invalid={Boolean(errors.eventType)}
-                    aria-describedby={
-                      errors.eventType ? 'enquiry-type-error' : undefined
-                    }
-                    value={form.eventType}
-                    onChange={(e) => updateField('eventType', e.target.value)}
-                    className="mt-2.5 w-full border-b border-[#1D1B1A]/20 bg-transparent py-3 text-sm text-[#1D1B1A] focus:border-[#C5A267] focus:outline-none"
-                  >
-                    {EVENT_TYPES.map((type) => (
-                      <option key={type} value={type} className="bg-[#FAF7F2]">
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.eventType && (
-                    <p
-                      id="enquiry-type-error"
-                      role="alert"
-                      className="mt-2 text-xs text-rose-800"
-                    >
-                      {errors.eventType}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="enquiry-date"
-                    className="block text-[11px] uppercase tracking-[0.24em] text-[#5C544E]"
-                  >
-                    Event Date <span className="text-[#A68449]">*</span>
-                  </label>
-                  <input
-                    id="enquiry-date"
-                    name="eventDate"
-                    type="date"
-                    required
-                    aria-invalid={Boolean(errors.eventDate)}
-                    aria-describedby={
-                      errors.eventDate ? 'enquiry-date-error' : undefined
-                    }
-                    value={form.eventDate}
-                    onChange={(e) => updateField('eventDate', e.target.value)}
-                    className={`mt-2.5 w-full border-b bg-transparent py-3 text-sm text-[#1D1B1A] focus:outline-none ${
-                      errors.eventDate
-                        ? 'border-rose-700/70 focus:border-rose-700'
-                        : 'border-[#1D1B1A]/20 focus:border-[#C5A267]'
-                    }`}
-                  />
-                  {errors.eventDate && (
-                    <p
-                      id="enquiry-date-error"
-                      role="alert"
-                      className="mt-2 text-xs text-rose-800"
-                    >
-                      {errors.eventDate}
-                    </p>
-                  )}
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label
-                    htmlFor="enquiry-message"
-                    className="block text-[11px] uppercase tracking-[0.24em] text-[#5C544E]"
-                  >
-                    Message <span className="text-[#A68449]">*</span>
-                  </label>
-                  <textarea
-                    id="enquiry-message"
-                    name="message"
-                    rows={3}
-                    required
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={
-                      errors.message ? 'enquiry-message-error' : undefined
-                    }
-                    value={form.message}
-                    onChange={(e) => updateField('message', e.target.value)}
-                    placeholder="Tell us about your venue, expected guest count, or vision for the celebration..."
-                    className={`mt-2.5 w-full resize-y border-b bg-transparent py-3 text-sm text-[#1D1B1A] placeholder:text-[#5C544E]/45 focus:outline-none ${
-                      errors.message
-                        ? 'border-rose-700/70 focus:border-rose-700'
-                        : 'border-[#1D1B1A]/20 focus:border-[#C5A267]'
-                    }`}
-                  />
-                  {errors.message && (
-                    <p
-                      id="enquiry-message-error"
-                      role="alert"
-                      className="mt-2 text-xs text-rose-800"
-                    >
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-relaxed text-[#5C544E]">
-                  Submitting opens WhatsApp with your personalized enquiry
-                  pre-filled for {BRAND.phoneDisplay}.
-                </p>
-                <button
-                  type="submit"
-                  className="inline-flex shrink-0 items-center justify-center gap-2.5 border border-[#C5A267] bg-[#C5A267] px-8 py-4 text-xs uppercase tracking-[0.22em] font-medium text-[#1D1B1A] transition-all duration-300 hover:bg-[#1D1B1A] hover:border-[#1D1B1A] hover:text-[#FAF7F2] cursor-pointer"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Send via WhatsApp</span>
-                </button>
-              </div>
+                <WhatsAppIcon className="h-4 w-4" />
+                Send on WhatsApp
+              </button>
 
               {submittedUrl && (
-                <div
-                  role="status"
-                  className="mt-6 flex items-start gap-3 border border-[#C5A267]/40 bg-[#F3ECE1] p-4 text-xs text-[#1D1B1A]"
-                >
+                <div role="status" className="mt-5 flex items-start gap-3 rounded-xl bg-[#F3ECE1] p-4 text-xs text-[#1D1B1A]">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A68449]" />
                   <span>
-                    Your personalized WhatsApp enquiry is ready. If WhatsApp did
-                    not open automatically,{' '}
+                    Your message is ready. If WhatsApp did not open,{' '}
                     <a
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-whatsapp-cta="form-fallback"
-                      className="font-medium underline text-[#A68449]"
+                      className="font-medium text-[#A68449] underline"
                     >
-                      open your pre-filled WhatsApp chat here
+                      open it here
                     </a>
                     .
                   </span>
                 </div>
               )}
-            </form>
-          </motion.div>
+            </div>
+          </motion.form>
+
+          {/* Live WhatsApp preview + quick options */}
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
+              <div className="flex items-center gap-3 bg-[#075E54] px-5 py-3.5 text-white">
+                <img src={BRAND.logo} alt="" className="h-9 w-9 rounded-full object-cover ring-1 ring-white/40" />
+                <div>
+                  <p className="text-sm">{BRAND.name}</p>
+                  <p className="text-[11px] text-white/70">This is what they&apos;ll receive</p>
+                </div>
+              </div>
+              <div className="bg-[#ECE5DD] p-4">
+                <div className="ml-auto max-w-[92%] whitespace-pre-line rounded-xl rounded-tr-sm bg-[#DCF8C6] px-4 py-3 text-[13px] leading-relaxed text-[#1D1B1A] shadow-sm">
+                  {preview}
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-8 text-[11px] uppercase tracking-[0.24em] text-[#A68449]">Or tap one quick message</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {WHATSAPP_MENU_OPTIONS.map((option) => (
+                <a
+                  key={option.id}
+                  href={getMenuOptionWhatsAppUrl(option)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-whatsapp-cta={`contact-menu-${option.id}`}
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#1D1B1A]/15 bg-[#FFFDF8] px-3.5 py-2 text-xs text-[#1D1B1A] transition-all duration-200 hover:border-[#075E54] hover:bg-[#075E54] hover:text-white"
+                >
+                  {option.label}
+                  <ArrowUpRight className="h-3 w-3 text-[#A68449] group-hover:text-white/80" />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={`tel:+${WHATSAPP_NUMBER}`}
+              className="mt-8 inline-flex items-center gap-3 font-editorial text-2xl text-[#1D1B1A] transition-colors hover:text-[#A68449]"
+            >
+              <Phone className="h-5 w-5 text-[#A68449]" />
+              {BRAND.phoneDisplay}
+            </a>
+          </div>
         </div>
       </div>
     </section>

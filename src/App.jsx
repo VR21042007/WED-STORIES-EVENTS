@@ -7,9 +7,10 @@ import TrustBand from './components/TrustBand';
 import Services from './components/Services';
 import Stories from './components/Stories';
 import DateBand from './components/DateBand';
-import WhyChooseUs from './components/WhyChooseUs';
+import Process from './components/Process';
 import Enquiry from './components/Enquiry';
 import Faq from './components/Faq';
+import ClosingCta from './components/ClosingCta';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import MobileBar from './components/MobileBar';
@@ -30,10 +31,11 @@ export default function App() {
         <TrustBand />
         <Stories />
         <Services />
+        <Process />
         <DateBand />
-        <WhyChooseUs />
         <Enquiry />
         <Faq />
+        <ClosingCta />
       </main>
       <Footer />
       <FloatingWhatsApp visible={introDone} />
