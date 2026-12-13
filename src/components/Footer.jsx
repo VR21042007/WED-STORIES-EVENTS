@@ -7,7 +7,7 @@ export default function Footer() {
   const whatsappUrl = getWhatsAppUrl();
 
   return (
-    <footer className="bg-[#1D1B1A] text-[#FAF7F2] border-t border-[#FAF7F2]/10">
+    <footer className="bg-[#1D1B1A] pb-16 text-[#FAF7F2] border-t border-[#FAF7F2]/10 sm:pb-0">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           {/* Brand Wordmark */}
@@ -85,9 +85,7 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
-          <p className="tracking-wider uppercase text-[10px]">
-            Every Love Story Deserves a Beautiful Beginning
-          </p>
+          <p className="text-[11px] tracking-wide">Website demo by Manoj</p>
         </div>
       </div>
     </footer>

@@ -27,7 +27,11 @@ export default function Navbar({ ready = true }) {
           : 'bg-transparent border-b border-transparent py-7'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-12">
+      <p className="absolute inset-x-0 top-0 bg-[#C5A267] px-4 py-1 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-[#1D1B1A]">
+        <span className="hidden sm:inline">Preview for Wed Stories Events &middot; </span>
+        Demo &middot; not the live site
+      </p>
+      <div className="mx-auto mt-5 flex max-w-7xl items-center justify-between px-6 lg:px-12">
         {/* Brand Identity */}
         <a
           href="#top"

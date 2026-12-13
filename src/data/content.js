@@ -8,12 +8,67 @@ export const BRAND = {
   phoneDisplay: WHATSAPP_DISPLAY,
   whatsappNumber: WHATSAPP_NUMBER,
   logo: '/images/logo.jpg',
+  area: 'Kuzhalmannam, Palakkad',
+  parentName: 'Al Safa Events, Lights & Sounds',
+  parentInstagramUrl: 'https://www.instagram.com/al.safa_events/',
+  parentInstagramHandle: '@al.safa_events',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kuzhalmannam%2C+Palakkad%2C+Kerala',
 };
 
+// Every fact below is taken from the two public Instagram bios. Nothing invented.
+export const TRUST_FACTS = [
+  {
+    value: 'Kuzhalmannam',
+    label: 'Based in Palakkad, Kerala',
+    source: '@al.safa_events',
+  },
+  {
+    value: 'Decor arm',
+    label: 'of Al Safa Events, Lights & Sounds',
+    source: '@al.safa_events',
+  },
+  {
+    value: 'Stage + Sound',
+    label: 'Decor, lighting and sound from one team',
+    source: '@al.safa_events',
+  },
+  {
+    value: 'Weddings to birthdays',
+    label: 'Haldi, weddings, receptions, birthdays',
+    source: '@al.safa_events highlights',
+  },
+];
+
+// Signature: the hero stage lights up in the mood the visitor picks.
+export const STAGE_MOODS = [
+  { id: 'gold', label: 'Warm gold', tint: '255,186,104', beam: '255,218,160' },
+  { id: 'blush', label: 'Blush pink', tint: '255,150,178', beam: '255,204,218' },
+  { id: 'crimson', label: 'Royal crimson', tint: '205,32,62', beam: '255,128,138' },
+];
+
+export const FAQS = [
+  {
+    q: 'Which areas do you cover?',
+    a: 'The team is based in Kuzhalmannam, Palakkad. For weddings in other towns or destination weddings, send your venue on WhatsApp and the team will confirm.',
+  },
+  {
+    q: 'Do you handle lighting and sound too?',
+    a: 'Wed Stories Events is the decor arm of Al Safa Events, Lights & Sounds, so stage decor, lighting and sound can come from one team. Confirm what you need on call.',
+  },
+  {
+    q: 'How much does a stage decoration cost?',
+    a: 'It depends on the venue size, flowers and design. Share your date, venue and a photo you like on WhatsApp and you will get a quote for your exact setup.',
+  },
+  {
+    q: 'Do you decorate small functions like birthdays and haldi?',
+    a: 'Yes. Birthdays, haldi and other family celebrations are part of their work, along with weddings, engagements and receptions.',
+  },
+];
+
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
   { label: 'Stories', href: '#stories' },
-  { label: 'Philosophy', href: '#why-us' },
+  { label: 'Services', href: '#services' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Enquire', href: '#enquiry' },
 ];
 
@@ -25,6 +80,7 @@ export const HERO_IMAGE = {
 export const SERVICES = [
   {
     id: 'wedding-planning',
+    eventType: 'Wedding Planning',
     number: '01',
     title: 'Wedding Planning',
     description:
@@ -34,6 +90,7 @@ export const SERVICES = [
   },
   {
     id: 'wedding-decorations',
+    eventType: 'Wedding Decorations',
     number: '02',
     title: 'Wedding Decorations',
     description:
@@ -43,6 +100,7 @@ export const SERVICES = [
   },
   {
     id: 'destination-weddings',
+    eventType: 'Destination Wedding',
     number: '03',
     title: 'Destination Weddings',
     description:
@@ -52,6 +110,7 @@ export const SERVICES = [
   },
   {
     id: 'engagement-ceremonies',
+    eventType: 'Engagement Ceremony',
     number: '04',
     title: 'Engagement Ceremonies',
     description:
@@ -61,6 +120,7 @@ export const SERVICES = [
   },
   {
     id: 'reception-events',
+    eventType: 'Reception Event',
     number: '05',
     title: 'Reception Events',
     description:
@@ -70,6 +130,7 @@ export const SERVICES = [
   },
   {
     id: 'birthday-celebrations',
+    eventType: 'Birthday & Special Celebration',
     number: '06',
     title: 'Birthday & Special Celebrations',
     description:

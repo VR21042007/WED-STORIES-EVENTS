@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Phone } from 'lucide-react';
 import { BRAND, EVENT_TYPES } from '../data/content';
@@ -12,6 +12,13 @@ import {
   WHATSAPP_NUMBER,
 } from '../config/whatsapp';
 import WhatsAppIcon from './WhatsAppIcon';
+
+const PREFILL_EVENT = 'wse:prefill-enquiry';
+
+// "Book this" buttons call this; the form picks the event type and focuses the name field.
+export function prefillEnquiry(eventType) {
+  window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: { eventType } }));
+}
 
 const INITIAL_FORM = {
   name: '',
@@ -27,6 +34,17 @@ export default function Enquiry() {
   const [submittedUrl, setSubmittedUrl] = useState('');
 
   const quickWhatsAppUrl = getWhatsAppUrl();
+
+  useEffect(() => {
+    const onPrefill = (e) => {
+      const eventType = e.detail?.eventType;
+      if (!EVENT_TYPES.includes(eventType)) return;
+      setForm((prev) => ({ ...prev, eventType }));
+      window.setTimeout(() => document.getElementById('enquiry-name')?.focus({ preventScroll: true }), 700);
+    };
+    window.addEventListener(PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+  }, []);
 
   const updateField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -59,7 +77,7 @@ export default function Enquiry() {
   return (
     <section
       id="enquiry"
-      className="relative bg-[#F7ECE8]/70 py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-20 bg-[#F7ECE8]/70 py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">

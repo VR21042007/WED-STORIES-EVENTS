@@ -52,3 +52,48 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #C5A267;
 }
+
+@theme {
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Stage-light signature */
+@keyframes beam-sway {
+  0%, 100% { transform: rotate(var(--beam-from)); }
+  50% { transform: rotate(var(--beam-to)); }
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.45; }
+  55% { opacity: 0.9; }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-beam,
+  .stage-bulb,
+  .typing-dot,
+  .petal {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #C5A267;
+  outline-offset: 3px;
+}

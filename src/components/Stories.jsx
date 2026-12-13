@@ -49,7 +49,7 @@ export default function Stories() {
   return (
     <section
       id="stories"
-      className="relative bg-[#FAF7F2] py-24 sm:py-32 lg:py-40"
+      className="relative bg-[#FAF7F2] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header & Category Filters */}

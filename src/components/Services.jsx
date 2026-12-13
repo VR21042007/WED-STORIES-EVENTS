@@ -3,22 +3,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data/content';
 import { getWhatsAppUrl } from '../config/whatsapp';
 import WhatsAppIcon from './WhatsAppIcon';
+import { prefillEnquiry } from './Enquiry';
 
 export default function Services() {
   return (
     <section
       id="services"
-      className="relative z-10 bg-[#F3ECE1] pt-36 pb-24 sm:pt-44 sm:pb-32 lg:pt-52 lg:pb-40"
+      className="relative z-10 bg-[#F3ECE1] py-20 sm:py-28 lg:py-32"
     >
-      {/* Seamless Film-to-Editorial Top Dissolve (continuous with Hero #141210 bottom) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#141210] via-[#141210]/28 to-transparent sm:h-36"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-24 w-px bg-gradient-to-b from-[#EFE3CE]/45 via-[#C5A267]/50 to-transparent"
-      />
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Section Header */}
         <motion.div
@@ -99,7 +91,14 @@ export default function Services() {
                   </p>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a
+                    href="#enquiry"
+                    onClick={() => prefillEnquiry(service.eventType)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1D1B1A] px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:bg-[#A68449]"
+                  >
+                    Book this <span aria-hidden="true">&rarr;</span>
+                  </a>
                   <a
                     href={getWhatsAppUrl(
                       `Hello Wed Stories Events! I visited your website and would love to know more about your ${service.title} services. Could you please share more details?`
@@ -109,8 +108,8 @@ export default function Services() {
                     data-whatsapp-cta={`service-link-${service.id}`}
                     className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#1D1B1A]/75 transition-colors duration-300 hover:text-[#A68449]"
                   >
-                    <WhatsAppIcon className="h-3.5 w-3.5 text-[#A68449]" />
-                    <span>Enquire on WhatsApp</span>
+                    <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+                    <span>Ask on WhatsApp</span>
                   </a>
                   <div className="mt-4 h-px w-full bg-[#1D1B1A]/10 overflow-hidden">
                     <div className="h-full w-0 bg-[#C5A267] transition-all duration-500 ease-out group-hover:w-full" />
